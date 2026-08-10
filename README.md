@@ -31,6 +31,7 @@ in the Research section is all a new project needs.
 ## Contact
 
 ayan.ahmedkhan591@gmail.com ·
+[ORCID 0009-0004-3394-825X](https://orcid.org/0009-0004-3394-825X) ·
 [Google Scholar](https://scholar.google.com/citations?user=8ufc_JEAAAAJ) ·
 [ResearchGate](https://www.researchgate.net/profile/Ayan-Ahmed-Khan) ·
 [github.com/AyanAhmedKhan](https://github.com/AyanAhmedKhan) ·

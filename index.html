@@ -45,6 +45,7 @@
   "memberOf": { "@type": "Organization", "name": "IEEE Computer Society" },
   "knowsAbout": ["Machine learning evaluation", "Calibration and uncertainty quantification", "Distribution shift", "Open-set recognition", "Federated learning", "Multilingual NLP", "Demand forecasting"],
   "sameAs": [
+    "https://orcid.org/0009-0004-3394-825X",
     "https://scholar.google.com/citations?user=8ufc_JEAAAAJ",
     "https://www.researchgate.net/profile/Ayan-Ahmed-Khan",
     "https://github.com/AyanAhmedKhan",
@@ -610,6 +611,7 @@
       <a href="mailto:ayan.ahmedkhan591@gmail.com">ayan.ahmedkhan591@gmail.com</a>
       <a href="https://scholar.google.com/citations?user=8ufc_JEAAAAJ" target="_blank" rel="me noopener">Google Scholar</a>
       <a href="https://www.researchgate.net/profile/Ayan-Ahmed-Khan" target="_blank" rel="me noopener">ResearchGate</a>
+      <a href="https://orcid.org/0009-0004-3394-825X" target="_blank" rel="me noopener">orcid.org/0009-0004-3394-825X</a>
       <a href="https://github.com/AyanAhmedKhan" target="_blank" rel="me noopener">github.com/AyanAhmedKhan</a>
       <a href="https://www.linkedin.com/in/ayan-ahmed-khan" target="_blank" rel="me noopener">linkedin/ayan-ahmed-khan</a>
       <a href="assets/Ayan_Ahmed_Khan_CV.pdf" target="_blank" rel="noopener">CV — PDF, July 2026</a>
@@ -798,6 +800,7 @@
         <a href="mailto:ayan.ahmedkhan591@gmail.com">ayan.ahmedkhan591@gmail.com</a>
         <a href="https://scholar.google.com/citations?user=8ufc_JEAAAAJ" target="_blank" rel="me noopener">Google Scholar</a>
         <a href="https://www.researchgate.net/profile/Ayan-Ahmed-Khan" target="_blank" rel="me noopener">ResearchGate</a>
+        <a href="https://orcid.org/0009-0004-3394-825X" target="_blank" rel="me noopener">ORCID</a>
         <a href="https://github.com/AyanAhmedKhan" target="_blank" rel="me noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/ayan-ahmed-khan" target="_blank" rel="me noopener">LinkedIn</a>
         <a href="assets/Ayan_Ahmed_Khan_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
@@ -1096,10 +1099,292 @@
     }
   };
 
+  /* ============================================================
+     PROJECT FIGURES
+     One small instrument per project, in the same language as the
+     hero figure: colours read from the theme tokens at draw time,
+     numbers taken from the work itself, and a caption that says
+     exactly what is shown and where any derived value comes from.
+     ============================================================ */
+  var FIGS = {};
+  (function () {
+    function tok(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+    var MONO = '500 21px ui-monospace, Menlo, Consolas, monospace';
+    var MONO_BIG = '500 27px ui-monospace, Menlo, Consolas, monospace';
+    var SANS = '600 20px system-ui, "Segoe UI", Roboto, sans-serif';
+    function setup(cv) {
+      var ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.lineJoin = ctx.lineCap = 'round';
+      return ctx;
+    }
+
+    FIGS.ckd = {
+      h: 540,
+      aria: 'Bar chart: MCC 1.00 on the UCI benchmark collapses to 0.22 on NHANES external validation; the shaded region is the 0.78 lost to distribution shift.',
+      cap: 'The same model, scored twice. The dashed outline is the benchmark score; the solid bar is what survives contact with 18,711 unseen patients. The shaded region — 0.78 MCC — is what the benchmark could not see.',
+      draw: function (cv) {
+        var ctx = setup(cv), W = cv.width, H = cv.height;
+        var pad = { l: 78, r: 26, t: 34, b: 66 };
+        var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+        var ink = tok('--ink'), muted = tok('--muted'), rule = tok('--rule'),
+            amber = tok('--amber'), shade = tok('--shade');
+        function Y(v) { return pad.t + (1 - v) * ph; }
+
+        ctx.strokeStyle = rule; ctx.lineWidth = 1;
+        ctx.font = MONO; ctx.fillStyle = muted; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        for (var g = 0; g <= 1.0001; g += .25) {
+          ctx.beginPath(); ctx.moveTo(pad.l, Y(g)); ctx.lineTo(W - pad.r, Y(g)); ctx.stroke();
+          ctx.fillText(g.toFixed(2), pad.l - 14, Y(g));
+        }
+
+        var bw = 170;
+        var x1 = pad.l + pw * .28 - bw / 2, x2 = pad.l + pw * .72 - bw / 2;
+
+        // the benchmark: a dashed promise
+        ctx.setLineDash([7, 7]); ctx.strokeStyle = muted; ctx.lineWidth = 2.5;
+        ctx.strokeRect(x1, Y(1), bw, Y(0) - Y(1));
+        ctx.setLineDash([]);
+
+        // external validation: what remains, and the shaded loss above it
+        ctx.fillStyle = shade; ctx.fillRect(x2, Y(1), bw, Y(.22) - Y(1));
+        ctx.fillStyle = amber; ctx.fillRect(x2, Y(.22), bw, Y(0) - Y(.22));
+
+        ctx.font = MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.fillStyle = muted; ctx.fillText('1.00', x1 + bw / 2, Y(1) - 8);
+        ctx.fillStyle = amber; ctx.fillText('0.22', x2 + bw / 2, Y(.22) - 8);
+        ctx.font = MONO_BIG; ctx.textBaseline = 'middle';
+        ctx.fillText('−0.78', x2 + bw / 2, Y(.61));
+
+        ctx.font = SANS; ctx.fillStyle = muted; ctx.textBaseline = 'top';
+        ctx.fillText('UCI BENCHMARK', x1 + bw / 2, Y(0) + 14);
+        ctx.fillText('NHANES, EXTERNAL', x2 + bw / 2, Y(0) + 14);
+        ctx.save(); ctx.translate(20, Y(.5)); ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText('MCC', 0, 0); ctx.restore();
+
+        ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, Y(0)); ctx.lineTo(W - pad.r, Y(0)); ctx.stroke();
+      }
+    };
+
+    var OSR_PTS = [[1,5],[2,12],[3,8],[4,11],[5,4],[6,10],[7,7],[8,9],[9,3],[10,6],[11,1],[12,2]];
+    FIGS.osr = {
+      h: 560,
+      aria: 'Scatter plot of twelve open-set scoring rules: rank by reported AUROC against rank by robustness under shift. The dashed trend falls — better reported rank predicts worse robustness, Spearman rho equals minus 0.61.',
+      cap: 'Twelve scoring rules, ranked twice — by the detection metric the field reports, and by robustness under shift. The arrangement shown reproduces the measured ρ = −0.61: climbing the reported leaderboard walks you down the one deployment cares about.',
+      draw: function (cv) {
+        var ctx = setup(cv), W = cv.width, H = cv.height;
+        var pad = { l: 78, r: 30, t: 34, b: 92 };
+        var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+        var ink = tok('--ink'), muted = tok('--muted'), rule = tok('--rule'),
+            amber = tok('--amber'), teal = tok('--teal');
+        function X(r) { return pad.l + (r - 1) / 11 * pw; }
+        // ascending numeric axis: rank 12 (worst) at the top, so the negative
+        // rank correlation reads as the falling trend the ρ label promises
+        function Y(r) { return pad.t + (12 - r) / 11 * ph; }
+
+        var ticks = [1, 4, 8, 12];
+        ctx.strokeStyle = rule; ctx.lineWidth = 1;
+        ticks.forEach(function (r) {
+          ctx.beginPath(); ctx.moveTo(X(r), pad.t); ctx.lineTo(X(r), pad.t + ph); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(pad.l, Y(r)); ctx.lineTo(pad.l + pw, Y(r)); ctx.stroke();
+        });
+        ctx.font = MONO; ctx.fillStyle = muted;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ticks.forEach(function (r) { ctx.fillText(String(r), X(r), pad.t + ph + 12); });
+        ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        ticks.forEach(function (r) { ctx.fillText(String(r), pad.l - 12, Y(r)); });
+
+        // least-squares trend through the rank pairs
+        var n = OSR_PTS.length, sx = 0, sy = 0, sxy = 0, sxx = 0;
+        OSR_PTS.forEach(function (p) { sx += p[0]; sy += p[1]; sxy += p[0] * p[1]; sxx += p[0] * p[0]; });
+        var b = (n * sxy - sx * sy) / (n * sxx - sx * sx), a = (sy - b * sx) / n;
+        ctx.strokeStyle = amber; ctx.lineWidth = 2.5; ctx.setLineDash([8, 8]);
+        ctx.beginPath(); ctx.moveTo(X(1), Y(a + b)); ctx.lineTo(X(12), Y(a + b * 12)); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = teal;
+        OSR_PTS.forEach(function (p) { ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 8, 0, 7); ctx.fill(); });
+
+        ctx.font = MONO_BIG; ctx.fillStyle = amber; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+        ctx.fillText('ρ = −0.61', pad.l + pw - 18, pad.t + 10);
+
+        ctx.font = SANS; ctx.fillStyle = muted; ctx.textAlign = 'center';
+        ctx.fillText('RANK BY REPORTED AUROC  (1 = BEST)', pad.l + pw / 2, H - 26);
+        ctx.save(); ctx.translate(20, pad.t + ph / 2); ctx.rotate(-Math.PI / 2);
+        ctx.textBaseline = 'top'; ctx.fillText('RANK BY ROBUSTNESS  (1 = BEST)', 0, 0); ctx.restore();
+
+        ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph); ctx.stroke();
+      }
+    };
+
+    FIGS.tokenization = {
+      h: 430,
+      aria: 'Horizontal bars: Malayalam costs 12.93 tokens per word under Qwen2.5 but 1.96 under the best Indic-aware tokenizer, with English at 1.29 as a dashed reference. Same language, 6.6 times apart.',
+      cap: 'One language, two tokenizers. Malayalam costs 12.93 tokens per word under Qwen2.5 and 1.96 under the best Indic-aware tokenizer — a 6.6× gradient inside a single language, with English (1.29, dashed) for scale. Resourcedness cannot explain that gradient; tokenization has to.',
+      draw: function (cv) {
+        var ctx = setup(cv), W = cv.width, H = cv.height;
+        var pad = { l: 250, r: 90, t: 30, b: 78 };
+        var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+        var ink = tok('--ink'), muted = tok('--muted'), rule = tok('--rule'),
+            amber = tok('--amber'), teal = tok('--teal');
+        var MAX = 14;
+        function X(v) { return pad.l + v / MAX * pw; }
+
+        ctx.strokeStyle = rule; ctx.lineWidth = 1;
+        ctx.font = MONO; ctx.fillStyle = muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        for (var t = 0; t <= MAX; t += 2) {
+          ctx.beginPath(); ctx.moveTo(X(t), pad.t); ctx.lineTo(X(t), pad.t + ph); ctx.stroke();
+          ctx.fillText(String(t), X(t), pad.t + ph + 12);
+        }
+
+        var rows = [['Qwen2.5', 12.93, amber], ['Indic-aware, best', 1.96, teal]];
+        var bh = 72, gap = (ph - rows.length * bh) / (rows.length + 1);
+        rows.forEach(function (r, i) {
+          var y = pad.t + gap + i * (bh + gap);
+          ctx.fillStyle = r[2]; ctx.fillRect(pad.l, y, X(r[1]) - pad.l, bh);
+          ctx.font = SANS; ctx.fillStyle = muted; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+          ctx.fillText(r[0].toUpperCase(), pad.l - 16, y + bh / 2);
+          ctx.font = MONO; ctx.fillStyle = r[2]; ctx.textAlign = 'left';
+          ctx.fillText(r[1].toFixed(2), X(r[1]) + 12, y + bh / 2);
+        });
+
+        ctx.strokeStyle = muted; ctx.lineWidth = 2; ctx.setLineDash([6, 7]);
+        ctx.beginPath(); ctx.moveTo(X(1.29), pad.t); ctx.lineTo(X(1.29), pad.t + ph); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = MONO; ctx.fillStyle = muted; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        ctx.fillText('english 1.29', X(1.29) + 10, pad.t + 4);
+
+        ctx.font = SANS; ctx.textAlign = 'center';
+        ctx.fillText('TOKENS PER WORD — MALAYALAM, FLORES-200', pad.l + pw / 2, H - 26);
+
+        ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph); ctx.stroke();
+      }
+    };
+
+    FIGS.oran = {
+      h: 430,
+      aria: 'Log-scale bars of parameter counts: ResNet-50 at 25.6 million, MobileNetV3-Small at 2.5 million, DDoSNet at 47,875 — two to three orders of magnitude smaller.',
+      cap: 'Parameter counts on a log scale. The upper two are standard published model sizes for reference; DDoSNet is sized to the memory and latency budget of a Near-RT RIC xApp, not to a GPU.',
+      draw: function (cv) {
+        var ctx = setup(cv), W = cv.width, H = cv.height;
+        var pad = { l: 250, r: 90, t: 30, b: 78 };
+        var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+        var ink = tok('--ink'), muted = tok('--muted'), rule = tok('--rule'), amber = tok('--amber');
+        var LO = 4, HI = 8;
+        function X(v) { return pad.l + (Math.log(v) / Math.LN10 - LO) / (HI - LO) * pw; }
+
+        ctx.strokeStyle = rule; ctx.lineWidth = 1;
+        ctx.font = MONO; ctx.fillStyle = muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        var labs = ['10k', '100k', '1M', '10M', '100M'];
+        for (var e = LO; e <= HI; e++) {
+          var x = pad.l + (e - LO) / (HI - LO) * pw;
+          ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ph); ctx.stroke();
+          ctx.fillText(labs[e - LO], x, pad.t + ph + 12);
+        }
+
+        var rows = [['ResNet-50', 25.6e6, muted, '25.6M'],
+                    ['MobileNetV3-Small', 2.54e6, muted, '2.5M'],
+                    ['DDoSNet — ours', 47875, amber, '47,875']];
+        var bh = 58, gap = (ph - rows.length * bh) / (rows.length + 1);
+        rows.forEach(function (r, i) {
+          var y = pad.t + gap + i * (bh + gap);
+          ctx.fillStyle = r[2]; ctx.fillRect(pad.l, y, X(r[1]) - pad.l, bh);
+          ctx.font = SANS; ctx.fillStyle = muted; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+          ctx.fillText(r[0].toUpperCase(), pad.l - 16, y + bh / 2);
+          ctx.font = MONO; ctx.fillStyle = r[2] === amber ? amber : muted; ctx.textAlign = 'left';
+          ctx.fillText(r[3], X(r[1]) + 12, y + bh / 2);
+        });
+
+        ctx.font = SANS; ctx.fillStyle = muted; ctx.textAlign = 'center';
+        ctx.fillText('PARAMETERS, LOG SCALE', pad.l + pw / 2, H - 26);
+
+        ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph); ctx.stroke();
+      }
+    };
+
+    FIGS.regimegate = {
+      h: 540,
+      aria: 'Bar chart of WRMSSE, lower is better: roughly 0.87 for the best frozen expert versus 0.734 for RegimeGate — a 15.5 percent improvement.',
+      cap: 'WRMSSE on Walmart M5, lower is better. The left bar is the best frozen expert (≈0.87, implied by the reported margin); the gate\'s 610 trainable parameters buy the shaded 15.5 % between the two.',
+      draw: function (cv) {
+        var ctx = setup(cv), W = cv.width, H = cv.height;
+        var pad = { l: 78, r: 26, t: 34, b: 66 };
+        var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+        var ink = tok('--ink'), muted = tok('--muted'), rule = tok('--rule'),
+            amber = tok('--amber'), teal = tok('--teal'), shade = tok('--shade');
+        function Y(v) { return pad.t + (1 - v) * ph; }
+
+        ctx.strokeStyle = rule; ctx.lineWidth = 1;
+        ctx.font = MONO; ctx.fillStyle = muted; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        for (var g = 0; g <= 1.0001; g += .25) {
+          ctx.beginPath(); ctx.moveTo(pad.l, Y(g)); ctx.lineTo(W - pad.r, Y(g)); ctx.stroke();
+          ctx.fillText(g.toFixed(2), pad.l - 14, Y(g));
+        }
+
+        var BASE = 0.869, OURS = 0.734, bw = 170;
+        var x1 = pad.l + pw * .28 - bw / 2, x2 = pad.l + pw * .72 - bw / 2;
+
+        ctx.fillStyle = muted; ctx.fillRect(x1, Y(BASE), bw, Y(0) - Y(BASE));
+        ctx.fillStyle = teal;  ctx.fillRect(x2, Y(OURS), bw, Y(0) - Y(OURS));
+        ctx.fillStyle = shade; ctx.fillRect(x2, Y(BASE), bw, Y(OURS) - Y(BASE));
+
+        // the baseline level, carried across
+        ctx.setLineDash([7, 7]); ctx.strokeStyle = muted; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(pad.l, Y(BASE)); ctx.lineTo(W - pad.r, Y(BASE)); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.font = MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.fillStyle = muted; ctx.fillText('≈0.87', x1 + bw / 2, Y(BASE) - 8);
+        ctx.fillStyle = tok('--paper'); ctx.textBaseline = 'top';
+        ctx.fillText('0.734', x2 + bw / 2, Y(OURS) + 12);
+        ctx.font = MONO_BIG; ctx.fillStyle = amber; ctx.textBaseline = 'middle';
+        ctx.fillText('−15.5 %', x2 + bw / 2, Y((BASE + OURS) / 2) + 1);
+
+        ctx.font = SANS; ctx.fillStyle = muted; ctx.textBaseline = 'top';
+        ctx.fillText('BEST FROZEN EXPERT', x1 + bw / 2, Y(0) + 14);
+        ctx.fillText('REGIMEGATE', x2 + bw / 2, Y(0) + 14);
+        ctx.save(); ctx.translate(20, Y(.5)); ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.fillText('WRMSSE  (LOWER IS BETTER)', 0, 0); ctx.restore();
+
+        ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, Y(0)); ctx.lineTo(W - pad.r, Y(0)); ctx.stroke();
+      }
+    };
+
+    FIGS.backdoor = {
+      h: 400,
+      aria: 'Fifteen client dots, five of them filled: a federation in which a third of the clients are malicious — the regime the defence must hold in.',
+      cap: 'The threat model, literally: fifteen federated clients, five of them — a full third — malicious. The aggregation rule has to hold here without knowing which are which, and without a clean validation set on the server.',
+      draw: function (cv) {
+        var ctx = setup(cv), W = cv.width;
+        var muted = tok('--muted'), amber = tok('--amber'), teal = tok('--teal');
+        var cols = 5, gx = 118, gy = 96, r = 30;
+        var x0 = (W - (cols - 1) * gx) / 2, y0 = 64;
+        var bad = { 2: 1, 6: 1, 8: 1, 10: 1, 13: 1 };
+        for (var i = 0; i < 15; i++) {
+          var x = x0 + (i % cols) * gx, y = y0 + Math.floor(i / cols) * gy;
+          if (bad[i]) { ctx.fillStyle = amber; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+          else { ctx.strokeStyle = teal; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); }
+        }
+        var ly = y0 + 2 * gy + 84;
+        ctx.font = SANS; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+        ctx.fillStyle = amber; ctx.beginPath(); ctx.arc(W / 2 - 210, ly, 12, 0, 7); ctx.fill();
+        ctx.fillStyle = muted; ctx.fillText('MALICIOUS — 33 %', W / 2 - 186, ly);
+        ctx.strokeStyle = teal; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W / 2 + 90, ly, 12, 0, 7); ctx.stroke();
+        ctx.fillText('HONEST', W / 2 + 114, ly);
+      }
+    };
+  })();
+
   var host = document.getElementById('view-detail');
   var home = document.getElementById('view-home');
   var BASE_TITLE = document.title;
-  var homeScroll = 0, showing = 'home';
+  var homeScroll = 0, showing = 'home', curFig = null;
 
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
@@ -1111,6 +1396,12 @@
     h += '<p class="detail-meta"><span class="domain">' + d.domain + '</span>' + d.meta +
          '<span class="status ' + d.status[1] + '">' + d.status[0] + '</span></p>';
     h += '<p class="lede">' + d.lede + '</p>';
+
+    if (FIGS[slug]) {
+      h += '<figure class="figure-wrap"><canvas id="pfig" width="840" height="' + FIGS[slug].h +
+           '" role="img" aria-label="' + FIGS[slug].aria + '"></canvas>' +
+           '<figcaption>' + FIGS[slug].cap + '</figcaption></figure>';
+    }
 
     d.body.forEach(function (sec) {
       h += '<section><h2>' + sec[0] + '</h2>';
@@ -1146,6 +1437,8 @@
 
     h += '<a class="back" href="#/">&larr; All work</a>';
     host.innerHTML = h;
+    curFig = FIGS[slug] ? slug : null;
+    if (curFig) FIGS[curFig].draw(document.getElementById('pfig'));
     document.title = esc(d.title.replace(/<[^>]+>/g, '')) + ' — Ayan Ahmed Khan';
   }
 
@@ -1196,6 +1489,15 @@
 
   window.addEventListener('hashchange', route);
   route();
+
+  // project figures follow the theme, the same way the hero figure does
+  function refig() {
+    var c = curFig && document.getElementById('pfig');
+    if (c) FIGS[curFig].draw(c);
+  }
+  new MutationObserver(refig)
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refig);
 })();
 
 (function () {
