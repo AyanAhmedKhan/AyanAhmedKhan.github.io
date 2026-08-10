@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ayan Ahmed Khan — Trustworthy Machine Learning</title>
-<meta name="description" content="Ayan Ahmed Khan — research portfolio. Evaluation machinery for trustworthy machine learning, tested across clinical data, medical imaging, multilingual NLP, network security and forecasting.">
+<title>Ayan Ahmed Khan — Trustworthy &amp; Efficient Machine Learning</title>
+<meta name="description" content="Research portfolio of Ayan Ahmed Khan — trustworthy and efficient machine learning: leakage-free evaluation, external validation, calibration and uncertainty, across medical imaging, multilingual NLP, network security and forecasting. Publications, projects and CV.">
 <meta name="author" content="Ayan Ahmed Khan">
 <!-- tells the UA to render native controls and scrollbars for both themes -->
 <meta name="color-scheme" content="light dark">
@@ -13,11 +13,45 @@
 <link rel="canonical" href="https://ayanahmedkhan.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27%230B6A71%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23F4F7F6%27%20stroke-width%3D%279.5%27%3E%3Cpath%20d%3D%27M27%2078%20L50%2022%20L73%2078%27%20stroke-linecap%3D%27square%27%20stroke-linejoin%3D%27miter%27%2F%3E%3Cpath%20d%3D%27M35.2%2058%20H64.8%27%20stroke-linecap%3D%27butt%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 
-<meta property="og:type" content="website">
-<meta property="og:title" content="Ayan Ahmed Khan — Trustworthy Machine Learning">
-<meta property="og:description" content="Ayan Ahmed Khan — research portfolio. Evaluation machinery for trustworthy machine learning, tested across clinical data, medical imaging, multilingual NLP, network security and forecasting.">
+<meta property="og:type" content="profile">
+<meta property="profile:first_name" content="Ayan Ahmed">
+<meta property="profile:last_name" content="Khan">
+<meta property="og:title" content="Ayan Ahmed Khan — Trustworthy &amp; Efficient Machine Learning">
+<meta property="og:description" content="Research portfolio — leakage-free evaluation, external validation, calibration and uncertainty, across medical imaging, multilingual NLP, network security and forecasting. Publications, projects and CV.">
 <meta property="og:url" content="https://ayanahmedkhan.github.io/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ayanahmedkhan.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ayan Ahmed Khan — trustworthy and efficient machine learning. Centre for Internet of Things, MITS-DU, Gwalior.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ayanahmedkhan.github.io/assets/og-card.png">
+
+<!-- Structured data: lets search engines connect this page to the Scholar,
+     ResearchGate, GitHub and LinkedIn identities of the same person -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ayan Ahmed Khan",
+  "url": "https://ayanahmedkhan.github.io/",
+  "image": "https://ayanahmedkhan.github.io/assets/portrait.webp",
+  "email": "mailto:ayan.ahmedkhan591@gmail.com",
+  "jobTitle": "Undergraduate Researcher, Trustworthy & Efficient Machine Learning",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Madhav Institute of Technology & Science (Deemed University), Gwalior",
+    "department": "Centre for Internet of Things"
+  },
+  "memberOf": { "@type": "Organization", "name": "IEEE Computer Society" },
+  "knowsAbout": ["Machine learning evaluation", "Calibration and uncertainty quantification", "Distribution shift", "Open-set recognition", "Federated learning", "Multilingual NLP", "Demand forecasting"],
+  "sameAs": [
+    "https://scholar.google.com/citations?user=8ufc_JEAAAAJ",
+    "https://www.researchgate.net/profile/Ayan-Ahmed-Khan",
+    "https://github.com/AyanAhmedKhan",
+    "https://www.linkedin.com/in/ayan-ahmed-khan"
+  ]
+}
+</script>
 
 <style>
   /* ============================================================
@@ -263,6 +297,10 @@
     text-transform: uppercase; color: var(--teal); border: 1px solid var(--teal);
     padding: .06rem .34rem; margin-left: .35rem; white-space: nowrap; vertical-align: .08em;
   }
+  a.badge { text-decoration: none; transition: background-color .15s, color .15s; }
+  a.badge:hover { background: var(--teal); color: var(--paper); }
+  .publinks a { color: var(--teal); text-decoration: none; }
+  .publinks a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   /* ---------- projects (clickable cards) ---------- */
   .proj {
@@ -526,14 +564,18 @@
       <a href="#findings">Selected findings</a>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
+      <a href="#background">Background</a>
       <a href="#awards">Honours</a>
       <a href="#contact">Contact</a>
     </nav>
 
     <div class="links">
       <a href="mailto:ayan.ahmedkhan591@gmail.com">ayan.ahmedkhan591@gmail.com</a>
-      <a href="https://github.com/AyanAhmedKhan" target="_blank" rel="noopener">github.com/AyanAhmedKhan</a>
-      <a href="https://www.linkedin.com/in/ayan-ahmed-khan" target="_blank" rel="noopener">linkedin/ayan-ahmed-khan</a>
+      <a href="https://scholar.google.com/citations?user=8ufc_JEAAAAJ" target="_blank" rel="me noopener">Google Scholar</a>
+      <a href="https://www.researchgate.net/profile/Ayan-Ahmed-Khan" target="_blank" rel="me noopener">ResearchGate</a>
+      <a href="https://github.com/AyanAhmedKhan" target="_blank" rel="me noopener">github.com/AyanAhmedKhan</a>
+      <a href="https://www.linkedin.com/in/ayan-ahmed-khan" target="_blank" rel="me noopener">linkedin/ayan-ahmed-khan</a>
+      <a href="assets/Ayan_Ahmed_Khan_CV.pdf" target="_blank" rel="noopener">CV — PDF, July 2026</a>
     </div>
   </aside>
 
@@ -663,7 +705,7 @@
     <!-- PUBLICATIONS -->
     <section id="publications">
       <h2>Publications &amp; manuscripts</h2>
-      <p class="sub" style="margin-bottom:1.3rem">Ten works, first author on eight.</p>
+      <p class="sub publinks" style="margin-bottom:1.3rem">Ten works, first author on eight. Indexed on <a href="https://scholar.google.com/citations?user=8ufc_JEAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://www.researchgate.net/profile/Ayan-Ahmed-Khan" target="_blank" rel="noopener">ResearchGate</a>.</p>
 
       <div class="pubgroup">
         <span class="eyebrow">Journal manuscripts — under review</span>
@@ -674,8 +716,8 @@
 
       <div class="pubgroup">
         <span class="eyebrow">Published — peer-reviewed conference proceedings</span>
-        <div class="pub"><span class="tag">C1</span><div><b>A. A. Khan</b>, G. Kushwah, A. Gupta, P. Bhadauria, L. Shrivastava. “Advanced Predictive Maintenance for Aircraft Engines Using Deep Learning with Asymmetric Loss.” <span class="venue">IEEE MPCON</span>, 2026.<span class="badge">IEEE Xplore</span></div></div>
-        <div class="pub"><span class="tag">C2</span><div>K. Mishra, <b>A. A. Khan</b>, N. Arya. “Web3's Paradigm Shift: Blockchain's Role in Decentralized Connectivity.” <span class="venue">IEEE WCONF</span>, 2025.<span class="badge">IEEE Xplore</span></div></div>
+        <div class="pub"><span class="tag">C1</span><div><b>A. A. Khan</b>, G. Kushwah, A. Gupta, P. Bhadauria, L. Shrivastava. “Advanced Predictive Maintenance for Aircraft Engines Using Multi-Modal Deep Learning.” <span class="venue">IEEE MPCON</span>, 2026, pp. 280–286.<a class="badge" href="https://ieeexplore.ieee.org/document/11508316" target="_blank" rel="noopener">IEEE Xplore</a></div></div>
+        <div class="pub"><span class="tag">C2</span><div>K. Mishra, <b>A. A. Khan</b>, N. Arya. “Web3's Paradigm Shift: Blockchain's Role in Decentralized Connectivity.” <span class="venue">IEEE WCONF</span>, 2025.<a class="badge" href="https://ieeexplore.ieee.org/document/11233357" target="_blank" rel="noopener">IEEE Xplore</a></div></div>
       </div>
 
       <div class="pubgroup">
@@ -688,6 +730,17 @@
       </div>
     </section>
 
+    <!-- BACKGROUND -->
+    <section id="background">
+      <h2>Background</h2>
+      <ul class="plain">
+        <li><span class="year">2023–27</span><b>B.Tech, Information Technology (Internet of Things)</b> — Madhav Institute of Technology &amp; Science (Deemed University), Gwalior. CGPA 8.6/10; research conducted at the Centre for Internet of Things. Graduating May 2027.</li>
+        <li><span class="year">2025–</span><b>Applied AI Engineer (intern), Dexter Capital</b> — architected <i>Company Brain</i>, a production retrieval-augmented platform (PostgreSQL + pgvector) that unifies Gmail, Drive and Calendar into a base queryable by AI agents, saving an estimated 70+ analyst-hours; multi-agent deal-automation pipelines and multimodal ingestion for image-only PDF decks.</li>
+        <li><span class="year">2024</span><b>Software Developer (intern), Podosphere (SynkIn)</b> — anomaly detection and performance dashboards; runtime errors down 30 % and API latency down 43 % through profiling, Redis caching and query optimisation.</li>
+      </ul>
+      <p class="sub" style="margin-top:1.1rem"><b>Toolbox.</b> PyTorch, TensorFlow, scikit-learn, Hugging Face · calibration, conformal and selective prediction, OOD detection, federated learning (FedAvg, FedProx), SHAP, Grad-CAM and Grad-Entropy-CAM (own) · Friedman/Nemenyi, Holm, McNemar, DeLong, bootstrap CIs · FastAPI, PostgreSQL/pgvector, Redis, Docker, LangGraph · Python, C++, R, SQL, TypeScript, LaTeX.</p>
+    </section>
+
     <!-- AWARDS -->
     <section id="awards">
       <h2>Honours &amp; service</h2>
@@ -698,7 +751,6 @@
         <li><span class="year">2025</span>Mentor, GirlScript Summer of Code — 100+ contributors. Hacktoberfest Super Contributor.</li>
         <li><span class="year">2024–26</span>Five hackathon wins at national and international level, including Google DevSprint.</li>
       </ul>
-      <p class="sub" style="margin-top:1.1rem">B.Tech, Information Technology (IoT), Madhav Institute of Technology &amp; Science (Deemed University), Gwalior — CGPA 8.6/10, graduating May 2027.</p>
     </section>
 
     <!-- CONTACT -->
@@ -707,10 +759,13 @@
       <p class="sub">I am looking for a PhD or research master's beginning in autumn 2027, in trustworthy machine learning — calibration and uncertainty, distribution shift, or efficient and privacy-preserving models. Almost all of my work so far has been done alone, on public datasets and borrowed GPUs. What I am looking for is collaborators, and a supervisor to push the work past what I can see on my own.</p>
       <div class="contact-grid">
         <a href="mailto:ayan.ahmedkhan591@gmail.com">ayan.ahmedkhan591@gmail.com</a>
-        <a href="https://github.com/AyanAhmedKhan" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/ayan-ahmed-khan" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=8ufc_JEAAAAJ" target="_blank" rel="me noopener">Google Scholar</a>
+        <a href="https://www.researchgate.net/profile/Ayan-Ahmed-Khan" target="_blank" rel="me noopener">ResearchGate</a>
+        <a href="https://github.com/AyanAhmedKhan" target="_blank" rel="me noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/ayan-ahmed-khan" target="_blank" rel="me noopener">LinkedIn</a>
+        <a href="assets/Ayan_Ahmed_Khan_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
       </div>
-      <footer>Full CV available on request. IEEE Student Member · IEEE Computer Society.<br>Views are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no cross-site tracking, and no personal data stored.</footer>
+      <footer>Full CV: <a href="assets/Ayan_Ahmed_Khan_CV.pdf">PDF, updated July 2026</a>. IEEE Student Member · IEEE Computer Society.<br>Views are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no cross-site tracking, and no personal data stored.</footer>
     </section>
 
   </div><!-- /#view-home -->

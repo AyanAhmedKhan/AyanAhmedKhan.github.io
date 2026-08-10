@@ -9,7 +9,9 @@ Live at <https://ayanahmedkhan.github.io/>
 A single self-contained page. No build step, no dependencies, no external
 requests: the stylesheet, the scripts and the portrait are all inlined, so the
 whole site is one `index.html` that works from any static host or straight off
-disk.
+disk. `assets/` holds only things linked *from* the page, never loaded *by* it:
+the CV PDF, and the Open Graph card + portrait that link previews and search
+engines fetch.
 
 - Six project pages, hash-routed (`#/p/ckd`, `#/p/osr`, …) so each has its own
   shareable URL and the browser back button behaves.
@@ -28,4 +30,8 @@ in the Research section is all a new project needs.
 
 ## Contact
 
-ayan.ahmedkhan591@gmail.com · [github.com/AyanAhmedKhan](https://github.com/AyanAhmedKhan)
+ayan.ahmedkhan591@gmail.com ·
+[Google Scholar](https://scholar.google.com/citations?user=8ufc_JEAAAAJ) ·
+[ResearchGate](https://www.researchgate.net/profile/Ayan-Ahmed-Khan) ·
+[github.com/AyanAhmedKhan](https://github.com/AyanAhmedKhan) ·
+[LinkedIn](https://www.linkedin.com/in/ayan-ahmed-khan)
