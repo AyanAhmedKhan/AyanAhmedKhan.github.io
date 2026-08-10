@@ -157,13 +157,16 @@
     transition: color .16s, border-color .16s, box-shadow .16s;
   }
   .theme:hover { color: var(--teal); border-color: var(--teal); box-shadow: var(--elev-h); }
-  .theme svg { width: 15px; height: 15px; display: block; }
-  .theme .moon { display: none; }
-  :root[data-theme="dark"] .theme .moon { display: block; }
-  :root[data-theme="dark"] .theme .sun  { display: none; }
+  /* both icons share the same grid cell and crossfade with a small rotation */
+  .theme svg { width: 15px; height: 15px; display: block; grid-area: 1 / 1;
+               transition: opacity .25s ease, transform .35s ease; }
+  .theme .sun  { opacity: 1; transform: none; }
+  .theme .moon { opacity: 0; transform: rotate(-45deg) scale(.6); }
+  :root[data-theme="dark"] .theme .sun  { opacity: 0; transform: rotate(45deg) scale(.6); }
+  :root[data-theme="dark"] .theme .moon { opacity: 1; transform: none; }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .theme .moon { display: block; }
-    :root:not([data-theme]) .theme .sun  { display: none; }
+    :root:not([data-theme]) .theme .sun  { opacity: 0; transform: rotate(45deg) scale(.6); }
+    :root:not([data-theme]) .theme .moon { opacity: 1; transform: none; }
   }
 
   /* ---------- shell ---------- */
@@ -450,6 +453,38 @@
   }
 
   /* ============================================================
+     MOTION
+     All entrances are opacity + small translate only (no layout shift),
+     added by JS so content is fully visible without it, and the classes
+     are removed once the entrance finishes so hover transitions defined
+     elsewhere take back over. Disabled wholesale under reduced motion.
+     ============================================================ */
+  .rv { opacity: 0; transform: translateY(12px);
+        transition: opacity .55s ease, transform .55s ease; }
+  .rv.in { opacity: 1; transform: none; }
+
+  /* stat numerals settle from muted to amber as their row reveals */
+  .finding.rv .stat { color: var(--muted); }
+  .finding.rv.in .stat { color: var(--amber); transition: color .7s ease .3s; }
+
+  /* crossfade when switching between the index and a project page */
+  .vt { opacity: 0; transform: translateY(10px); }
+  .vt.vt-in { opacity: 1; transform: none;
+              transition: opacity .3s ease, transform .3s ease; }
+
+  /* BibTeX copy button, dressed as a badge */
+  button.badge { background: transparent; cursor: pointer; line-height: normal;
+                 transition: background-color .15s, color .15s, border-color .15s; }
+  button.badge:hover, .badge.ok { background: var(--teal); color: var(--paper); }
+
+  /* the hover hint only makes sense where hovering exists */
+  .hint { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .hint { display: inline; }
+    #rel { cursor: crosshair; }
+  }
+
+  /* ============================================================
      RESPONSIVE
      ============================================================ */
 
@@ -522,11 +557,13 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
+    .rv, .vt { opacity: 1 !important; transform: none !important; }
   }
 
   /* ---------- print ---------- */
   @media print {
-    .theme, .progress, nav.toc, .skip, .projnav, .more { display: none !important; }
+    .theme, .progress, nav.toc, .skip, .projnav, .more, .hint, button.badge { display: none !important; }
+    .rv, .vt { opacity: 1 !important; transform: none !important; }
     body { background: #fff; color: #000; font-size: 10.5pt; }
     .shell { display: block; max-width: none; padding: 0; }
     .spine { position: static; margin-bottom: 1.5rem; }
@@ -600,7 +637,7 @@
         <figcaption>
           <span class="key ideal"><i></i>perfect calibration</span>
           <span class="key obs"><i></i>observed</span>
-          <br>A reliability diagram. Where the curve falls below the diagonal, the model is more confident than it is correct. The shaded area is the part of my work that interests me.
+          <br>A reliability diagram. Where the curve falls below the diagonal, the model is more confident than it is correct. The shaded area is the part of my work that interests me.<span class="hint"> Move the cursor across the figure to read the gap at any confidence.</span>
         </figcaption>
       </figure>
     </section>
@@ -716,8 +753,8 @@
 
       <div class="pubgroup">
         <span class="eyebrow">Published — peer-reviewed conference proceedings</span>
-        <div class="pub"><span class="tag">C1</span><div><b>A. A. Khan</b>, G. Kushwah, A. Gupta, P. Bhadauria, L. Shrivastava. “Advanced Predictive Maintenance for Aircraft Engines Using Multi-Modal Deep Learning.” <span class="venue">IEEE MPCON</span>, 2026, pp. 280–286.<a class="badge" href="https://ieeexplore.ieee.org/document/11508316" target="_blank" rel="noopener">IEEE Xplore</a></div></div>
-        <div class="pub"><span class="tag">C2</span><div>K. Mishra, <b>A. A. Khan</b>, N. Arya. “Web3's Paradigm Shift: Blockchain's Role in Decentralized Connectivity.” <span class="venue">IEEE WCONF</span>, 2025.<a class="badge" href="https://ieeexplore.ieee.org/document/11233357" target="_blank" rel="noopener">IEEE Xplore</a></div></div>
+        <div class="pub"><span class="tag">C1</span><div><b>A. A. Khan</b>, G. Kushwah, A. Gupta, P. Bhadauria, L. Shrivastava. “Advanced Predictive Maintenance for Aircraft Engines Using Multi-Modal Deep Learning.” <span class="venue">IEEE MPCON</span>, 2026, pp. 280–286.<a class="badge" href="https://ieeexplore.ieee.org/document/11508316" target="_blank" rel="noopener">IEEE Xplore</a><button type="button" class="badge bib" data-bib="mpcon2026" aria-label="Copy BibTeX citation">BibTeX</button></div></div>
+        <div class="pub"><span class="tag">C2</span><div>K. Mishra, <b>A. A. Khan</b>, N. Arya. “Web3's Paradigm Shift: Blockchain's Role in Decentralized Connectivity.” <span class="venue">IEEE WCONF</span>, 2025.<a class="badge" href="https://ieeexplore.ieee.org/document/11233357" target="_blank" rel="noopener">IEEE Xplore</a><button type="button" class="badge bib" data-bib="wconf2025" aria-label="Copy BibTeX citation">BibTeX</button></div></div>
       </div>
 
       <div class="pubgroup">
@@ -765,7 +802,7 @@
         <a href="https://www.linkedin.com/in/ayan-ahmed-khan" target="_blank" rel="me noopener">LinkedIn</a>
         <a href="assets/Ayan_Ahmed_Khan_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
       </div>
-      <footer>Full CV: <a href="assets/Ayan_Ahmed_Khan_CV.pdf">PDF, updated July 2026</a>. IEEE Student Member · IEEE Computer Society.<br>Views are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no cross-site tracking, and no personal data stored.</footer>
+      <footer>Full CV: <a href="assets/Ayan_Ahmed_Khan_CV.pdf">PDF, updated July 2026</a>. IEEE Student Member · IEEE Computer Society. Site updated August 2026.<br>Views are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no cross-site tracking, and no personal data stored.</footer>
     </section>
 
   </div><!-- /#view-home -->
@@ -1112,6 +1149,20 @@
     document.title = esc(d.title.replace(/<[^>]+>/g, '')) + ' — Ayan Ahmed Khan';
   }
 
+  // Small entrance when a view is swapped in. Double rAF so the hidden
+  // start state is committed before the transition begins; the classes are
+  // removed afterwards so they can never interfere with later state.
+  var REDUCE_VT = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function swapIn(el) {
+    if (REDUCE_VT) return;
+    el.classList.remove('vt', 'vt-in');   // clear any stale state first
+    el.classList.add('vt');
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      el.classList.add('vt-in');
+    }); });
+    setTimeout(function () { el.classList.remove('vt', 'vt-in'); }, 420);
+  }
+
   function route() {
     var hash = location.hash || '';
     var m = hash.match(/^#\/p\/([\w-]+)$/);
@@ -1120,6 +1171,7 @@
       if (showing === 'home') homeScroll = window.scrollY;
       render(m[1]);
       home.hidden = true; host.hidden = false;
+      swapIn(host);
       showing = 'detail';
       window.scrollTo(0, 0);
       var h1 = host.querySelector('h1');
@@ -1130,6 +1182,7 @@
     // any non-project hash falls back to the index
     var wasDetail = showing === 'detail';
     host.hidden = true; home.hidden = false;
+    if (wasDetail) swapIn(home);
     showing = 'home';
     document.title = BASE_TITLE;
 
@@ -1222,27 +1275,187 @@
     ctx.beginPath(); ctx.moveTo(X(0), Y(1)); ctx.lineTo(X(0), Y(0)); ctx.lineTo(X(1), Y(0)); ctx.stroke();
   }
 
+  /* ---------- hover readout: the figure as an instrument ----------
+     Pointing at a confidence level reads off accuracy and the gap,
+     which is the quantity the whole site is about. Pure redraw on a
+     2D canvas, so it costs nothing and needs no library. */
+  var introDone = false, hoverT = null;
+
+  function acc(t) {              // piecewise-linear accuracy at confidence t
+    for (var i = 1; i < pts.length; i++) {
+      if (t <= pts[i][0]) {
+        var a = pts[i - 1], b = pts[i];
+        return a[1] + (b[1] - a[1]) * ((t - a[0]) / (b[0] - a[0]));
+      }
+    }
+    return pts[pts.length - 1][1];
+  }
+
+  function drawHover(t) {
+    draw(1);
+    var ink = tok('--ink'), muted = tok('--muted'), amber = tok('--amber'),
+        raised = tok('--raised'), rule = tok('--rule');
+    var a = acc(t);
+
+    // vertical guide up to the diagonal
+    ctx.strokeStyle = muted; ctx.lineWidth = 1.5; ctx.setLineDash([5, 6]);
+    ctx.beginPath(); ctx.moveTo(X(t), Y(0)); ctx.lineTo(X(t), Y(t)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // the gap itself, drawn as a solid segment between curve and diagonal
+    ctx.strokeStyle = amber; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(X(t), Y(a)); ctx.lineTo(X(t), Y(t)); ctx.stroke();
+
+    // markers on each line
+    ctx.fillStyle = muted; ctx.beginPath(); ctx.arc(X(t), Y(t), 5.5, 0, 7); ctx.fill();
+    ctx.fillStyle = amber; ctx.beginPath(); ctx.arc(X(t), Y(a), 6.5, 0, 7); ctx.fill();
+
+    // readout chip, swapping sides so it never sits under the crosshair
+    var rows = [['confidence', t.toFixed(2), muted],
+                ['accuracy',   a.toFixed(2), ink],
+                ['gap',        (t - a).toFixed(2), amber]];
+    var fontM = '500 21px ui-monospace, Menlo, Consolas, monospace';
+    var cw = 218, ch = 100, cx = t < .45 ? pad.l + pw - cw - 14 : pad.l + 14, cy = pad.t + 12;
+    ctx.fillStyle = raised; ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.fillRect(cx, cy, cw, ch); ctx.strokeRect(cx, cy, cw, ch);
+    ctx.font = fontM; ctx.textBaseline = 'middle';
+    for (var r = 0; r < 3; r++) {
+      ctx.textAlign = 'left';  ctx.fillStyle = muted;      ctx.fillText(rows[r][0], cx + 14, cy + 20 + r * 30);
+      ctx.textAlign = 'right'; ctx.fillStyle = rows[r][2]; ctx.fillText(rows[r][1], cx + cw - 14, cy + 20 + r * 30);
+    }
+  }
+
+  function repaint() { hoverT === null ? draw(1) : drawHover(hoverT); }
+
+  cv.addEventListener('pointermove', function (e) {
+    if (!introDone) return;
+    var r = cv.getBoundingClientRect();
+    var t = ((e.clientX - r.left) * (W / r.width) - pad.l) / pw;
+    if (t < 0 || t > 1) { if (hoverT !== null) { hoverT = null; draw(1); } return; }
+    hoverT = t; drawHover(t);
+  });
+  cv.addEventListener('pointerleave', function () { hoverT = null; draw(1); });
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { draw(1); }
+  if (reduce) { draw(1); introDone = true; }
   else {
     var t0 = null, DUR = 1150;
     requestAnimationFrame(function step(ts) {
       if (t0 === null) t0 = ts;
       var e = Math.min(1, (ts - t0) / DUR);
       draw(1 - Math.pow(1 - e, 3));           // easeOutCubic
-      if (e < 1) requestAnimationFrame(step);
+      if (e < 1) requestAnimationFrame(step); else introDone = true;
     });
     // rAF can be throttled to nothing (backgrounded tabs, battery saver, some
     // embedded webviews). If the first frame hasn't fired shortly after load,
     // paint the final state so the diagram is never blank.
-    setTimeout(function () { if (t0 === null) draw(1); }, 300);
+    setTimeout(function () { if (t0 === null) { draw(1); introDone = true; } }, 300);
   }
 
   // redraw on theme change (toggle stamps data-theme; OS pref may also flip)
-  new MutationObserver(function () { draw(1); })
+  new MutationObserver(repaint)
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   window.matchMedia('(prefers-color-scheme: dark)')
-    .addEventListener('change', function () { draw(1); });
+    .addEventListener('change', repaint);
+})();
+
+/* ============================================================
+   SCROLL REVEALS
+   Rows and headings rise in as they enter the viewport, staggered
+   within each wave. The hidden class is added here, in JS — with
+   scripts off nothing is ever hidden — and removed again once the
+   entrance ends, so the stylesheet's own hover transitions return.
+   ============================================================ */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  var SEL = [
+    '.hero > *',
+    '#view-home section > h2',
+    '#view-home section > .sub',
+    'ul.practices > li',
+    '.finding', '.proj', '.pubgroup',
+    '#background ul.plain > li',
+    '#awards ul.plain > li',
+    '#contact .contact-grid',
+    '#contact footer',
+    '#view-detail > section'
+  ].join(',');
+
+  var io = new IntersectionObserver(function (entries) {
+    var wave = 0;
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      var el = en.target, d = Math.min(wave++, 5) * 70;
+      setTimeout(function () { el.classList.add('in'); }, d);
+      setTimeout(function () { el.classList.remove('rv', 'in'); }, 1150 + d);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+
+  function prime(root) {
+    var els = root.querySelectorAll(SEL);
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].classList.contains('rv')) { els[i].classList.add('rv'); io.observe(els[i]); }
+    }
+  }
+  prime(document);
+
+  // project pages are rendered on demand; prime whatever gets injected
+  var detail = document.getElementById('view-detail');
+  new MutationObserver(function () { prime(detail); })
+    .observe(detail, { childList: true });
+})();
+
+/* ============================================================
+   BIBTEX COPY
+   One click puts a citation on the clipboard — the thing a visiting
+   researcher actually wants from a publications list.
+   ============================================================ */
+(function () {
+  var BIB = {
+    mpcon2026: '@inproceedings{khan2026predictive,\n' +
+      '  author    = {Khan, Ayan Ahmed and Kushwah, Gagandeep and Gupta, Ayush and Bhadauria, Prateek and Shrivastava, Laxmi},\n' +
+      '  title     = {Advanced Predictive Maintenance for Aircraft Engines Using Multi-Modal Deep Learning},\n' +
+      '  booktitle = {2026 IEEE Madhya Pradesh Section Conference (MPCON)},\n' +
+      '  year      = {2026},\n' +
+      '  pages     = {280--286},\n' +
+      '  publisher = {IEEE},\n' +
+      '  url       = {https://ieeexplore.ieee.org/document/11508316}\n}',
+    wconf2025: '@inproceedings{mishra2025web3,\n' +
+      '  author    = {Mishra, K. and Khan, Ayan Ahmed and Arya, N.},\n' +
+      '  title     = {Web3\'s Paradigm Shift: Blockchain\'s Role in Decentralized Connectivity},\n' +
+      '  booktitle = {2025 3rd World Conference on Communication \\& Computing (WCONF)},\n' +
+      '  year      = {2025},\n' +
+      '  publisher = {IEEE},\n' +
+      '  url       = {https://ieeexplore.ieee.org/document/11233357}\n}'
+  };
+
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function copy(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+    } else { fallback(text); done(); }
+  }
+
+  var btns = document.querySelectorAll('button.bib');
+  for (var i = 0; i < btns.length; i++) (function (btn) {
+    btn.addEventListener('click', function () {
+      copy(BIB[btn.getAttribute('data-bib')], function () {
+        var was = btn.textContent;
+        btn.textContent = 'Copied ✓'; btn.classList.add('ok');
+        setTimeout(function () { btn.textContent = was; btn.classList.remove('ok'); }, 1500);
+      });
+    });
+  })(btns[i]);
 })();
 </script>
 <!-- cookie-free, GDPR-friendly analytics; the only third-party request on the page -->
